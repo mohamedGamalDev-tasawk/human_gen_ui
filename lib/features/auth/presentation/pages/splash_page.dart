@@ -1,17 +1,44 @@
-// TODO(feature-1.1): Replace with real SplashPage once auth is wired.
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Temporary splash placeholder.
-///
-/// Feature 1.1 will replace this with auth-state detection and routing logic.
-class SplashPage extends StatelessWidget {
+import '../../../../shared/extensions/context_extensions.dart';
+import '../bloc/auth_bloc.dart';
+import '../bloc/auth_event.dart';
+
+class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
   @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<AuthBloc>().add(AuthStarted());
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       body: Center(
-        child: CircularProgressIndicator(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'نبضة',
+              style: context.textTheme.displayMedium?.copyWith(
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.bold,
+                color: context.theme.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(height: 24),
+            const CircularProgressIndicator(),
+          ],
+        ),
       ),
     );
   }

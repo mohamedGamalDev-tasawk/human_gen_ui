@@ -243,6 +243,7 @@ abstract interface class AuthRemoteDataSource {
 **Implementation: `AuthRemoteDataSourceImpl`**
 
 ```dart
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -252,17 +253,26 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl({
     required FirebaseAuth firebaseAuth,
     required GoogleSignIn googleSignIn,
+    required FirebaseFirestore firestore,
   })  : _auth = firebaseAuth,
-        _googleSignIn = googleSignIn;
+        _googleSignIn = googleSignIn,
+        _firestore = firestore;
 
   final FirebaseAuth _auth;
   final GoogleSignIn _googleSignIn;
+  final FirebaseFirestore _firestore;
 
-  @override
-  Stream<AuthUserModel?> get authStateChanges =>
-      _auth.authStateChanges().map(
-        (user) => user == null ? null : AuthUserModel.fromFirebase(user),
-      );
+  /// Creates the users/{uid} document on first successful sign-in
+  Future<void> _createProfileIfNeeded(User user) async {
+    final docRef = _firestore.collection('users').doc(user.uid);
+    final snap = await docRef.get();
+    if (!snap.exists) {
+      await docRef.set({
+        'email': user.email,
+        'created_at': FieldValue.serverTimestamp(),
+      });
+    }
+  }
 
   @override
   Future<AuthUserModel> signInWithEmail({
@@ -274,6 +284,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         email: email,
         password: password,
       );
+      await _createProfileIfNeeded(result.user!);
       return AuthUserModel.fromFirebase(result.user!);
     } on FirebaseAuthException catch (e) {
       throw AuthException(_mapFirebaseCode(e.code));
@@ -290,6 +301,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         email: email,
         password: password,
       );
+      await _createProfileIfNeeded(result.user!);
       return AuthUserModel.fromFirebase(result.user!);
     } on FirebaseAuthException catch (e) {
       throw AuthException(_mapFirebaseCode(e.code));
@@ -307,6 +319,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         idToken: googleAuth.idToken,
       );
       final result = await _auth.signInWithCredential(credential);
+      await _createProfileIfNeeded(result.user!);
       return AuthUserModel.fromFirebase(result.user!);
     } on FirebaseAuthException catch (e) {
       throw AuthException(_mapFirebaseCode(e.code));
@@ -324,6 +337,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         accessToken: appleCredential.authorizationCode,
       );
       final result = await _auth.signInWithCredential(oauthCredential);
+      await _createProfileIfNeeded(result.user!);
       return AuthUserModel.fromFirebase(result.user!);
     } on FirebaseAuthException catch (e) {
       throw AuthException(_mapFirebaseCode(e.code));
@@ -454,6 +468,7 @@ Future<void> main() async {
 Add a **module file** at `lib/features/auth/data/di/auth_module.dart`:
 
 ```dart
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
@@ -472,6 +487,7 @@ abstract class AuthModule {
   AuthRemoteDataSource get authRemoteDataSource => AuthRemoteDataSourceImpl(
         firebaseAuth: FirebaseAuth.instance,
         googleSignIn: GoogleSignIn(),
+        firestore: FirebaseFirestore.instance,
       );
 }
 ```
@@ -730,8 +746,10 @@ Apply `flutter-ui-ux` skill. Key requirements:
   - `[Continue with Google]` — outlined button with Google logo SVG
   - `[Continue with Apple]` — only shown on iOS (`Platform.isIOS`)
   - `[Sign up with email]` + `[Already have an account? Log in]` text button
-- On success of any auth method: `AuthAuthenticated` state → router redirects
-- On `AuthError` state: show `SnackBar` with message
+- On success of any auth method: `AuthAuthenticated` state → router redirects.
+  **If `!user.emailVerified`**, show a non-blocking `SnackBar` (e.g. "Please verify your email address").
+- On `AuthError` state: show `SnackBar` with message. 
+  **If the error is `account-exists-with-different-credential`**, add a UI prompt to log in with the original provider.
 - Bottom safe area padding respected
 
 ### `email_auth_page.dart`

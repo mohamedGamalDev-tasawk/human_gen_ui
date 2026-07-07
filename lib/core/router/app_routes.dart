@@ -6,6 +6,8 @@ abstract final class AppRoutes {
   // --- Auth ---
   static const String splash = '/';
   static const String login = '/login';
+  static const String emailAuth = '/login/email';
+  static const String resetConfirm = '/login/reset-confirm';
 
   // --- Onboarding (GenUI) ---
   static const String onboarding = '/onboarding';

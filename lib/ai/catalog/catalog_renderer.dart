@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'catalog_widget_type.dart';
+import 'widgets/choice_chips_selector_widget.dart';
 
 /// A [CatalogWidget] is the parsed, validated representation of one AI-composed
 /// UI element. Each subclass corresponds to one [CatalogWidgetType].
@@ -107,11 +108,22 @@ class CatalogRenderer extends StatelessWidget {
       return _renderFallback(context, 'choice_chips_selector');
     }
 
-    // TODO(feature-1.2): Wire real ChoiceChipsWidget from catalog/widgets/.
-    // options / multiSelect / skippable will be consumed by the real widget.
-    return _PlaceholderCatalogWidget(
-      label: 'choice_chips_selector',
-      description: promptText,
+    final options = List<String>.from(rawOptions);
+    final multiSelect = data['multi_select'] as bool? ?? false;
+    final skippable = data['skippable'] as bool? ?? false;
+
+    return ChoiceChipsSelectorWidget(
+      promptText: promptText,
+      options: options,
+      multiSelect: multiSelect,
+      skippable: skippable,
+      onSelection: (values) => onEvent?.call({
+        'type': 'choice_selected',
+        'values': values,
+      }),
+      onSkip: skippable
+          ? () => onEvent?.call({'type': 'skipped'})
+          : null,
     );
   }
 

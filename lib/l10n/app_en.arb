@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "appName": "Nabda",
+  "welcomeTitle": "Your daily pulse",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+  "signUpWithEmail": "Sign up with email",
+  "logIn": "Log in",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "forgotPassword": "Forgot password?",
+  "createAccount": "Create account",
+  "resetPasswordSuccess": "Check your email for a reset link.",
+  "onboardingHint": "Type a message...",
+  "onboardingSkip": "Skip",
+  "onboardingConfirm": "Confirm",
+  "onboardingError": "Something went wrong. Please try again.",
+  "onboardingTyping": "Coach is typing..."
+}

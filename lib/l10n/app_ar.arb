@@ -1,0 +1,19 @@
+{
+  "@@locale": "ar",
+  "appName": "نبضة",
+  "welcomeTitle": "نبضتك اليومية",
+  "continueWithGoogle": "المتابعة مع جوجل",
+  "continueWithApple": "المتابعة مع أبل",
+  "signUpWithEmail": "التسجيل بالبريد الإلكتروني",
+  "logIn": "تسجيل الدخول",
+  "emailLabel": "البريد الإلكتروني",
+  "passwordLabel": "كلمة المرور",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "createAccount": "إنشاء حساب",
+  "resetPasswordSuccess": "تحقق من بريدك الإلكتروني لرابط إعادة التعيين.",
+  "onboardingHint": "اكتب رسالة...",
+  "onboardingSkip": "تخطي",
+  "onboardingConfirm": "تأكيد",
+  "onboardingError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+  "onboardingTyping": "المدرب يكتب..."
+}

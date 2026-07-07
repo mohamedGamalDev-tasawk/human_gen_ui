@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "809270168262",
+    "project_id": "nabda-52fca",
+    "storage_bucket": "nabda-52fca.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:809270168262:android:00c87141d25cdbb41de5c7",
+        "android_client_info": {
+          "package_name": "com.axiomind.nabda"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_MZ-7OCA1A3gnvpmV4spY1Wrp15a09dM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
