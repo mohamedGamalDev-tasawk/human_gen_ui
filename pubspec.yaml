@@ -1,0 +1,75 @@
+name: nabda
+description: "نبضة · Nabda — AI-powered adaptive habit coaching app for the Egyptian market."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- UI ---
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+
+  # --- Navigation ---
+  go_router: ^15.1.2
+
+  # --- State management ---
+  flutter_bloc: ^9.1.1
+  bloc: ^9.0.0
+
+  # --- Dependency injection ---
+  get_it: ^8.0.3
+  injectable: ^2.5.0
+
+  # --- Functional error handling ---
+  fpdart: ^1.1.0
+
+  # --- Immutable models / code-gen annotations ---
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # --- AI ---
+  google_generative_ai: ^0.4.6
+
+  # --- Config / secrets ---
+  flutter_dotenv: ^5.2.1
+
+  # --- Utilities ---
+  equatable: ^2.0.7
+  logger: ^2.5.0
+
+  # --- Firebase (configured per-platform in feature 1.1) ---
+  firebase_core: ^3.14.0
+  firebase_auth: ^5.5.4
+  cloud_firestore: ^5.6.9
+  google_sign_in: ^6.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # --- Code generation ---
+  build_runner: ^2.4.14
+  freezed: ^2.5.7
+  json_serializable: ^6.9.5
+  injectable_generator: ^2.7.0
+
+  # --- Testing ---
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+
+  # --- Utilities ---
+  change_app_package_name: ^1.5.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - .env
+    - assets/prompts/
