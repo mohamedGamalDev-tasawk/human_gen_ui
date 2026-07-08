@@ -19,7 +19,7 @@ class AuthErrorBanner extends StatelessWidget {
         color: context.theme.colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: context.theme.colorScheme.error.withOpacity(0.3),
+          color: context.theme.colorScheme.error.withValues(alpha: 0.3),
         ),
       ),
       child: Row(

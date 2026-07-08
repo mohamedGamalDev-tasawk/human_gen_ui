@@ -46,3 +46,4 @@ app.*.map.json
 
 # Secrets — never commit the real .env
 .env
+test_output.txt

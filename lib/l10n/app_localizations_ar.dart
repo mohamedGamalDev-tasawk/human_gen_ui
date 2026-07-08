@@ -56,4 +56,90 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingTyping => 'المدرب يكتب...';
+
+  @override
+  String get habitPlanTitle => 'خطة عاداتك';
+
+  @override
+  String get habitPlanGenerating => 'جاري إنشاء خطتك المخصصة...';
+
+  @override
+  String get habitPlanAdded => 'تمت الإضافة إلى خطتك!';
+
+  @override
+  String get habitPlanAccept => 'قبول';
+
+  @override
+  String get habitPlanAdjust => 'تعديل';
+
+  @override
+  String get habitPlanSkip => 'تخطي';
+
+  @override
+  String get habitPlanNoneSoundGood => 'لا شيء من هذا يبدو جيداً؟';
+
+  @override
+  String get habitPlanGenerateNew => 'توليد أفكار جديدة';
+
+  @override
+  String get habitPlanContinueWithout => 'المتابعة بدون عادات';
+
+  @override
+  String get habitPlanContinue => 'المتابعة إلى خطتك';
+
+  @override
+  String get habitPlanFreqDaily => 'كل يوم';
+
+  @override
+  String get habitPlanFreqWeekdays => 'أيام الأسبوع';
+
+  @override
+  String get habitPlanFreqWeekly => 'مرة في الأسبوع';
+
+  @override
+  String get habitPlanFreqCustom => 'مخصص';
+
+  @override
+  String get habitPlanDiffEasy => 'سهل';
+
+  @override
+  String get habitPlanDiffMedium => 'متوسط';
+
+  @override
+  String get habitPlanDiffHard => 'صعب';
+
+  @override
+  String get habitPlanEditTitle => 'تعديل العادة';
+
+  @override
+  String get habitPlanEditTabSettings => 'الإعدادات';
+
+  @override
+  String get habitPlanEditTabAi => 'اسأل الذكاء الاصطناعي';
+
+  @override
+  String get habitPlanEditFreqLabel => 'التكرار';
+
+  @override
+  String get habitPlanEditDiffLabel => 'الصعوبة';
+
+  @override
+  String get habitPlanEditTimeLabel => 'الوقت المستهدف (اختياري)';
+
+  @override
+  String get habitPlanEditTimeHint => 'مثال: 07:00 ص';
+
+  @override
+  String get habitPlanEditSave => 'حفظ التغييرات';
+
+  @override
+  String get habitPlanEditAiDesc =>
+      'صف كيف تريد تغيير هذه العادة، وسيقوم الذكاء الاصطناعي بتعديلها لك.';
+
+  @override
+  String get habitPlanEditAiHint =>
+      'مثال: اجعلها مرتين في الأسبوع بدلاً من يومياً، وأسهل.';
+
+  @override
+  String get habitPlanEditAiUpdate => 'تحديث بالذكاء الاصطناعي';
 }

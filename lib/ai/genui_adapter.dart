@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+import 'package:injectable/injectable.dart';
 import 'package:logger/logger.dart';
 
 import '../core/error/exceptions.dart';
@@ -20,6 +21,7 @@ import 'catalog/catalog_widget_type.dart';
 ///   contained here, never re-thrown to callers.
 /// - Responses are validated against the Catalog schema; invalid payloads
 ///   return [AiFailure] rather than partial data.
+@injectable
 class GenuiAdapter {
   GenuiAdapter({
     required GenerativeModel model,

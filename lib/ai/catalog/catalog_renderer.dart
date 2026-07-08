@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'catalog_widget_type.dart';
 import 'widgets/choice_chips_selector_widget.dart';
+import '../../features/habit_plan/presentation/widgets/habit_plan_card_widget.dart';
 
 /// A [CatalogWidget] is the parsed, validated representation of one AI-composed
 /// UI element. Each subclass corresponds to one [CatalogWidgetType].
@@ -138,10 +139,16 @@ class CatalogRenderer extends StatelessWidget {
       return _renderFallback(context, 'habit_plan_card');
     }
 
-    // TODO(feature-1.3): Wire real HabitPlanCardWidget from catalog/widgets/.
-    return _PlaceholderCatalogWidget(
-      label: 'habit_plan_card',
-      description: '$name — $rationale',
+    // TODO(feature-1.3): Ensure parent widget handles onEvent if needed, or
+    // HabitPlanPage handles its own interactive cards outside the catalog.
+    // For now, render it visually.
+    return HabitPlanCardWidget(
+      name: name,
+      rationale: rationale,
+      cadence: data['cadence'] as String? ?? 'daily',
+      customDays: List<String>.from(data['custom_days'] as List? ?? []),
+      difficulty: data['difficulty'] as String? ?? 'easy',
+      targetTime: data['target_time'] as String?,
     );
   }
 

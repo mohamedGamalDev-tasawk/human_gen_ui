@@ -193,6 +193,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coach is typing...'**
   String get onboardingTyping;
+
+  /// No description provided for @habitPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Habit Plan'**
+  String get habitPlanTitle;
+
+  /// No description provided for @habitPlanGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating your custom plan...'**
+  String get habitPlanGenerating;
+
+  /// No description provided for @habitPlanAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your plan!'**
+  String get habitPlanAdded;
+
+  /// No description provided for @habitPlanAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get habitPlanAccept;
+
+  /// No description provided for @habitPlanAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get habitPlanAdjust;
+
+  /// No description provided for @habitPlanSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get habitPlanSkip;
+
+  /// No description provided for @habitPlanNoneSoundGood.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these sound good?'**
+  String get habitPlanNoneSoundGood;
+
+  /// No description provided for @habitPlanGenerateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate New Ideas'**
+  String get habitPlanGenerateNew;
+
+  /// No description provided for @habitPlanContinueWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Without Habits'**
+  String get habitPlanContinueWithout;
+
+  /// No description provided for @habitPlanContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to your plan'**
+  String get habitPlanContinue;
+
+  /// No description provided for @habitPlanFreqDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get habitPlanFreqDaily;
+
+  /// No description provided for @habitPlanFreqWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get habitPlanFreqWeekdays;
+
+  /// No description provided for @habitPlanFreqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week'**
+  String get habitPlanFreqWeekly;
+
+  /// No description provided for @habitPlanFreqCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get habitPlanFreqCustom;
+
+  /// No description provided for @habitPlanDiffEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get habitPlanDiffEasy;
+
+  /// No description provided for @habitPlanDiffMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get habitPlanDiffMedium;
+
+  /// No description provided for @habitPlanDiffHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get habitPlanDiffHard;
+
+  /// No description provided for @habitPlanEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust Habit'**
+  String get habitPlanEditTitle;
+
+  /// No description provided for @habitPlanEditTabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get habitPlanEditTabSettings;
+
+  /// No description provided for @habitPlanEditTabAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get habitPlanEditTabAi;
+
+  /// No description provided for @habitPlanEditFreqLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get habitPlanEditFreqLabel;
+
+  /// No description provided for @habitPlanEditDiffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get habitPlanEditDiffLabel;
+
+  /// No description provided for @habitPlanEditTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Time (Optional)'**
+  String get habitPlanEditTimeLabel;
+
+  /// No description provided for @habitPlanEditTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 07:00 AM'**
+  String get habitPlanEditTimeHint;
+
+  /// No description provided for @habitPlanEditSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get habitPlanEditSave;
+
+  /// No description provided for @habitPlanEditAiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe how you want to change this habit, and the AI will adjust it for you.'**
+  String get habitPlanEditAiDesc;
+
+  /// No description provided for @habitPlanEditAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Make it twice a week instead of daily, and easier.'**
+  String get habitPlanEditAiHint;
+
+  /// No description provided for @habitPlanEditAiUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update with AI'**
+  String get habitPlanEditAiUpdate;
 }
 
 class _AppLocalizationsDelegate

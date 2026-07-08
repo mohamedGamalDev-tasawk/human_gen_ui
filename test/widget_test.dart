@@ -10,15 +10,20 @@ import 'package:nabda/features/auth/presentation/bloc/auth_state.dart';
 import 'package:nabda/features/onboarding/presentation/bloc/onboarding_bloc.dart';
 import 'package:nabda/features/onboarding/presentation/bloc/onboarding_event.dart';
 import 'package:nabda/features/onboarding/presentation/bloc/onboarding_state.dart';
+import 'package:nabda/features/habit_plan/presentation/bloc/habit_plan_bloc.dart';
+import 'package:nabda/features/habit_plan/presentation/bloc/habit_plan_event.dart';
+import 'package:nabda/features/habit_plan/presentation/bloc/habit_plan_state.dart';
 
 class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
 class MockOnboardingBloc extends MockBloc<OnboardingEvent, OnboardingState> implements OnboardingBloc {}
+class MockHabitPlanBloc extends MockBloc<HabitPlanEvent, HabitPlanState> implements HabitPlanBloc {}
 
 void main() {
   setUpAll(() {
     final getIt = GetIt.instance;
     final mockAuthBloc = MockAuthBloc();
     final mockOnboardingBloc = MockOnboardingBloc();
+    final mockHabitPlanBloc = MockHabitPlanBloc();
     
     // Mock the state stream and current state
     when(() => mockAuthBloc.state).thenReturn(AuthInitial());
@@ -26,9 +31,13 @@ void main() {
     
     when(() => mockOnboardingBloc.state).thenReturn(OnboardingInitial());
     when(() => mockOnboardingBloc.stream).thenAnswer((_) => const Stream.empty());
+
+    when(() => mockHabitPlanBloc.state).thenReturn(const HabitPlanInitial());
+    when(() => mockHabitPlanBloc.stream).thenAnswer((_) => const Stream.empty());
     
     getIt.registerSingleton<AuthBloc>(mockAuthBloc);
     getIt.registerSingleton<OnboardingBloc>(mockOnboardingBloc);
+    getIt.registerSingleton<HabitPlanBloc>(mockHabitPlanBloc);
   });
 
   testWidgets('App renders without error', (WidgetTester tester) async {
